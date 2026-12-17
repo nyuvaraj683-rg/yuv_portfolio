@@ -1,22 +1,22 @@
 const mongoose = require('mongoose');
-const { MongoMemoryServer } = require('mongodb-memory-server');
 
-let mongoServer;
+mongoose.set('bufferCommands', false);
 
 const connectDB = async () => {
+  const mongoUri = process.env.MONGO_URI;
+
+  if (!mongoUri) {
+    console.warn('[AI Studio] MONGO_URI not configured — running with in-memory data store');
+    return false;
+  }
+
   try {
-    let mongoUri = process.env.MONGO_URI;
-
-    if (!mongoUri) {
-      mongoServer = await MongoMemoryServer.create();
-      mongoUri = mongoServer.getUri();
-    }
-
-    await mongoose.connect(mongoUri);
+    await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 3000 });
     console.log('MongoDB connected');
+    return true;
   } catch (error) {
-    console.error('MongoDB connection failed:', error.message);
-    process.exit(1);
+    console.warn('[AI Studio] MongoDB not connected — running with in-memory data store:', error.message);
+    return false;
   }
 };
 

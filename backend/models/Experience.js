@@ -10,4 +10,6 @@ const experienceSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Experience', experienceSchema);
+const { createModelWithFallback } = require('../utils/memoryStore');
+
+module.exports = createModelWithFallback(mongoose.model('Experience', experienceSchema), 'experiences');

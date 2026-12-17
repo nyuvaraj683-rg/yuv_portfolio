@@ -10,4 +10,6 @@ const educationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Education', educationSchema);
+const { createModelWithFallback } = require('../utils/memoryStore');
+
+module.exports = createModelWithFallback(mongoose.model('Education', educationSchema), 'education');

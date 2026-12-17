@@ -20,4 +20,19 @@ adminSchema.methods.comparePassword = async function (candidatePassword) {
   return bcrypt.compare(candidatePassword, this.password);
 };
 
-module.exports = mongoose.model('Admin', adminSchema);
+const { createModelWithFallback } = require('../utils/memoryStore');
+
+const AdminModel = mongoose.model('Admin', adminSchema);
+
+module.exports = createModelWithFallback(AdminModel, 'admins', {
+  async prepareDoc(doc) {
+    const hashedPassword = await bcrypt.hash(doc.password, 10);
+    return {
+      ...doc,
+      password: hashedPassword,
+      async comparePassword(candidatePassword) {
+        return bcrypt.compare(candidatePassword, this.password);
+      },
+    };
+  },
+});

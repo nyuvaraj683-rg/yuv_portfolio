@@ -3,36 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard</title>
+  <title>Portfolio Admin | Yuvaraj.N</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #111; color: #fff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #0e090a 0%, #080506 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
     .container { max-width: 980px; margin: 0 auto; padding: 32px 20px; }
-    .card { background: #1b1b1b; border: 1px solid #333; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    input, textarea, button { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: 1px solid #444; }
-    button { background: #e11d48; color: #fff; cursor: pointer; }
-    .mt { margin-top: 12px; }
-    .row { display: flex; gap: 12px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1, h2 { font-family: 'Outfit', sans-serif; color: #fff; }
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.2rem; margin-bottom: 12px; }
+    .back-link {
+      color: #fda4af;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      background: rgba(225, 29, 72, 0.08);
+    }
+    .card {
+      background: rgba(22, 14, 15, 0.7);
+      border: 1px solid rgba(244, 63, 94, 0.14);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 20px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 63, 94, 0.18);
+      background: rgba(8, 5, 6, 0.65);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    button {
+      width: 100%;
+      padding: 11px 16px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn-sm {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+    .status { margin-top: 10px; font-size: 0.88rem; color: #fda4af; }
+    .item-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(8, 5, 6, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .item-meta { font-size: 0.8rem; color: #94a3b8; margin-top: 4px; }
+    @media (max-width: 480px) {
+      .container { padding: 20px 14px; }
+      .card { padding: 16px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Portfolio Admin</h1>
-    <div class="card">
-      <h2>Login</h2>
-      <input id="username" placeholder="Username" />
-      <input id="password" type="password" placeholder="Password" />
-      <button id="loginBtn">Login</button>
-      <div id="loginStatus" class="mt"></div>
+    <div class="topbar">
+      <h1>Portfolio Admin</h1>
+      <a href="/" class="back-link">&larr; Back to Portfolio</a>
     </div>
 
-    <div class="card" id="adminPanel" style="display:none;">
-      <h2>Manage Projects</h2>
-      <input id="projectTitle" placeholder="Title" />
-      <textarea id="projectDescription" placeholder="Description"></textarea>
-      <input id="projectCategory" placeholder="Category" />
-      <input id="projectTags" placeholder="Tags (comma separated)" />
-      <button id="createProjectBtn">Add Project</button>
-      <div id="projectStatus" class="mt"></div>
+    <div class="card" id="loginCard">
+      <h2>Admin Login</h2>
+      <input id="username" placeholder="Username" autocomplete="username" />
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+      <button id="loginBtn" type="button">Login</button>
+      <div id="loginStatus" class="status"></div>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div class="grid">
+        <div class="card">
+          <h2>Add Project</h2>
+          <input id="projectTitle" placeholder="Title" />
+          <textarea id="projectDescription" rows="3" placeholder="Description"></textarea>
+          <select id="projectCategory">
+            <option value="saas">SaaS Integration (saas)</option>
+            <option value="ui-ux">UI/UX Development (ui-ux)</option>
+            <option value="other">Other</option>
+          </select>
+          <input id="projectTags" placeholder="Tags (comma separated)" />
+          <input id="projectLink" placeholder="Live Project URL (e.g. https://...)" />
+          <button id="createProjectBtn" type="button">Add Project</button>
+          <div id="projectStatus" class="status"></div>
+        </div>
+
+        <div class="card">
+          <h2>Add Certificate</h2>
+          <input id="certTitle" placeholder="Certificate Title" />
+          <input id="certIssuer" placeholder="Issuer (e.g. MAIYYAM Pvt. Ltd.)" />
+          <input id="certDate" placeholder="Issue Date (e.g. 04 Aug 2026)" />
+          <input id="certCredentialId" placeholder="Credential ID (optional)" />
+          <input id="certPdfUrl" placeholder="PDF URL (optional)" />
+          <textarea id="certDescription" rows="2" placeholder="Description"></textarea>
+          <button id="createCertBtn" type="button">Add Certificate</button>
+          <div id="certStatus" class="status"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Projects</h2>
+        <div id="projectsList" class="item-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Certificates</h2>
+        <div id="certsList" class="item-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Contact Messages</h2>
+        <div id="messagesList" class="item-list"></div>
+      </div>
     </div>
   </div>
 
@@ -41,42 +165,126 @@
     const loginStatus = document.getElementById('loginStatus');
     const adminPanel = document.getElementById('adminPanel');
 
-    loginBtn.addEventListener('click', async () => {
-      const username = document.getElementById('username').value;
-      const password = document.getElementById('password').value;
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+    function escapeText(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    async function apiFetch(url, options = {}) {
+      const token = localStorage.getItem('adminToken');
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          ...(options.headers || {}),
+        },
       });
-      const data = await response.json();
+      return res.json();
+    }
+
+    async function loadAdminData() {
+      const [projRes, certRes, msgRes] = await Promise.all([
+        apiFetch('/api/admin/projects'),
+        apiFetch('/api/admin/certificates'),
+        apiFetch('/api/admin/messages'),
+      ]);
+
+      const projectsList = document.getElementById('projectsList');
+      projectsList.innerHTML = (projRes.data || []).map((p) => `
+        <div class="item-row">
+          <div>
+            <strong>${escapeText(p.title)}</strong>
+            <div class="item-meta">${escapeText(p.category)} • ${escapeText(p.link || '#')}</div>
+          </div>
+          <button type="button" class="btn-sm" data-delete-project="${escapeText(p._id)}">Delete</button>
+        </div>
+      `).join('') || '<div class="item-meta">No projects found.</div>';
+
+      const certsList = document.getElementById('certsList');
+      certsList.innerHTML = (certRes.data || []).map((c) => `
+        <div class="item-row">
+          <div>
+            <strong>${escapeText(c.title)}</strong>
+            <div class="item-meta">${escapeText(c.issuer)} • ${escapeText(c.date)}${c.credentialId ? ' • ID: ' + escapeText(c.credentialId) : ''}</div>
+          </div>
+          <button type="button" class="btn-sm" data-delete-cert="${escapeText(c._id)}">Delete</button>
+        </div>
+      `).join('') || '<div class="item-meta">No certificates found.</div>';
+
+      const messagesList = document.getElementById('messagesList');
+      messagesList.innerHTML = (msgRes.data || []).map((m) => `
+        <div class="item-row">
+          <div>
+            <strong>${escapeText(m.subject)}</strong> — ${escapeText(m.name)} (${escapeText(m.email)})
+            <div class="item-meta">${escapeText(m.message)}</div>
+          </div>
+        </div>
+      `).join('') || '<div class="item-meta">No messages yet.</div>';
+    }
+
+    loginBtn.addEventListener('click', async () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const data = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password }),
+      });
       if (data.success) {
         localStorage.setItem('adminToken', data.token);
         loginStatus.textContent = 'Logged in successfully';
         adminPanel.style.display = 'block';
+        await loadAdminData();
       } else {
         loginStatus.textContent = data.message || 'Login failed';
       }
     });
 
     document.getElementById('createProjectBtn').addEventListener('click', async () => {
-      const token = localStorage.getItem('adminToken');
-      const response = await fetch('/api/admin/projects', {
+      const data = await apiFetch('/api/admin/projects', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
         body: JSON.stringify({
-          title: document.getElementById('projectTitle').value,
-          description: document.getElementById('projectDescription').value,
+          title: document.getElementById('projectTitle').value.trim(),
+          description: document.getElementById('projectDescription').value.trim(),
           category: document.getElementById('projectCategory').value,
-          tags: document.getElementById('projectTags').value.split(',').map(t => t.trim()).filter(Boolean),
-          featured: true
-        })
+          tags: document.getElementById('projectTags').value.split(',').map((t) => t.trim()).filter(Boolean),
+          link: document.getElementById('projectLink').value.trim() || '#',
+          featured: true,
+        }),
       });
-      const data = await response.json();
-      document.getElementById('projectStatus').textContent = data.success ? 'Project added' : data.message;
+      document.getElementById('projectStatus').textContent = data.success ? 'Project added' : (data.message || 'Failed');
+      if (data.success) await loadAdminData();
+    });
+
+    document.getElementById('createCertBtn').addEventListener('click', async () => {
+      const data = await apiFetch('/api/admin/certificates', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: document.getElementById('certTitle').value.trim(),
+          issuer: document.getElementById('certIssuer').value.trim(),
+          date: document.getElementById('certDate').value.trim(),
+          credentialId: document.getElementById('certCredentialId').value.trim(),
+          pdfUrl: document.getElementById('certPdfUrl').value.trim(),
+          description: document.getElementById('certDescription').value.trim(),
+        }),
+      });
+      document.getElementById('certStatus').textContent = data.success ? 'Certificate added' : (data.message || 'Failed');
+      if (data.success) await loadAdminData();
+    });
+
+    document.addEventListener('click', async (e) => {
+      const projBtn = e.target.closest('[data-delete-project]');
+      if (projBtn) {
+        await apiFetch(`/api/admin/projects/${projBtn.getAttribute('data-delete-project')}`, { method: 'DELETE' });
+        await loadAdminData();
+      }
+      const certBtn = e.target.closest('[data-delete-cert]');
+      if (certBtn) {
+        await apiFetch(`/api/admin/certificates/${certBtn.getAttribute('data-delete-cert')}`, { method: 'DELETE' });
+        await loadAdminData();
+      }
     });
   </script>
 </body>

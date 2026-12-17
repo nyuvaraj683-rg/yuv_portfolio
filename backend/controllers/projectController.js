@@ -11,8 +11,8 @@ exports.getProjects = async (_req, res, next) => {
 
 exports.createProject = async (req, res, next) => {
   try {
-    const { title, description, category, tags, link, featured } = req.body;
-    const project = await Project.create({ title, description, category, tags, link, featured });
+    const { title, description, category, tags, link, icon, graphicClass, featured } = req.body;
+    const project = await Project.create({ title, description, category, tags, link, icon, graphicClass, featured });
     res.status(201).json({ success: true, data: project });
   } catch (error) {
     next(error);

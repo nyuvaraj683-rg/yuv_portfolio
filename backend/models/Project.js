@@ -7,9 +7,13 @@ const projectSchema = new mongoose.Schema(
     category: { type: String, enum: ['ui-ux', 'saas', 'other'], default: 'other' },
     tags: [{ type: String }],
     link: { type: String, default: '#' },
+    icon: { type: String, default: 'fa-solid fa-circle-nodes' },
+    graphicClass: { type: String, default: 'p-saas-billing' },
     featured: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Project', projectSchema);
+const { createModelWithFallback } = require('../utils/memoryStore');
+
+module.exports = createModelWithFallback(mongoose.model('Project', projectSchema), 'projects');

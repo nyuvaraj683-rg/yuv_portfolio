@@ -6,9 +6,14 @@ const certificateSchema = new mongoose.Schema(
     issuer: { type: String, required: true, trim: true },
     date: { type: String, required: true, trim: true },
     description: { type: String, required: true, trim: true },
+    credentialId: { type: String, default: '', trim: true },
+    pdfUrl: { type: String, default: '', trim: true },
+    icon: { type: String, default: 'fa-solid fa-award' },
     status: { type: String, default: 'Verified' },
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Certificate', certificateSchema);
+const { createModelWithFallback } = require('../utils/memoryStore');
+
+module.exports = createModelWithFallback(mongoose.model('Certificate', certificateSchema), 'certificates');

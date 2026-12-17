@@ -11,4 +11,6 @@ const contactMessageSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('ContactMessage', contactMessageSchema);
+const { createModelWithFallback } = require('../utils/memoryStore');
+
+module.exports = createModelWithFallback(mongoose.model('ContactMessage', contactMessageSchema), 'contactMessages');
